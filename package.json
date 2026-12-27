@@ -1,0 +1,17 @@
+{
+  "name": "hot-spring",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "七十三度：蹲在黄石热泉边看水。碱泉、酸泉、石灰华台阶三个地方，量水温、架黑布、插玻片、切开藻毯，让日子一季季往前走，补全 41 条手记（纯 WebGL2）。",
+  "homepage": "https://github.com/zouyichen2002-droid/hot-spring",
+  "repository": { "type": "git", "url": "git+https://github.com/zouyichen2002-droid/hot-spring.git" },
+  "keywords": ["webgl2", "nature", "ecology", "hot-spring", "yellowstone", "microbial-mat", "travertine", "simulation", "browser-game"],
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node scripts/test.mjs",
+    "build": "node walk/build.mjs"
+  },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>七十三度 · 水沟</title>
+<meta name="claude:search" content="3D 自然观察小游戏：站在黄石热泉边的木栈道上，去三个地方：一条碱泉，一条酸泉，一面天天在长的石灰华台阶，各有各的住户。走动、蹲下、凑近看藻毯、粉色细丝、黄丝、铁锈台阶、紫毡子、水蝇的卵和幼虫，量水温，拿试纸量酸碱，搬石头，架黑布，插玻片，让日子一天天、一季季往前走，看雪和冰雹，等太阳落下、半夜点着头灯看，把藻毯切开，拿氧气针往里扎，插木签量石头长多快，看松果裹上石头，补全四十一条手记，再把三个地方对着看。写实画面，没有分数和任务。又名热泉水沟、温泉微生物、酸性热泉、诺里斯、猛犸热泉、钙华、生态观察模拟，hot spring microbial mat walking game, acid spring, travertine terraces, Mammoth Hot Springs。">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--deep:#07303f;--sinter:#f3f6f5;--ink:#16201f;--sun:#f4d14a;--mat:#ea7d22;--serif:"Noto Serif SC","Songti SC",STSong,SimSun,serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;background:#b9b7ac;overscroll-behavior:none}
+body{font:16.5px/1.65 -apple-system,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",sans-serif;color:var(--ink);-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:8px}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0;cursor:grab;user-select:none;-webkit-user-select:none}
+.play #c{cursor:none}.play #c.grab{cursor:grabbing}.play #c.bare{cursor:grab}.play #c.hot{cursor:pointer}
+
+/* 鼠标落在哪儿；石头会放在哪儿 */
+#ring{position:fixed;left:0;top:0;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1.5px #0007,inset 0 0 0 1.5px #0007;pointer-events:none}
+#ring.deck{border-style:dashed;box-shadow:none}#ring.rock{border-color:var(--sun)}
+
+/* 温度计旁边的字 */
+#tag{position:fixed;left:0;top:0;max-width:min(290px,72vw);padding:7px 15px 9px;background:var(--sinter);border-radius:10px;box-shadow:0 2px 12px #0005;pointer-events:none;font-size:15.5px;line-height:1.45;text-wrap:balance}
+#pads{display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:5px;font-weight:600;font-variant-numeric:tabular-nums}#pads span{display:flex;align-items:center;gap:6px;white-space:nowrap}#pads i{width:17px;height:17px;border-radius:3px;border:1px solid #0004}
+#tag b{display:block;font:900 31px/1.12 var(--serif);font-variant-numeric:tabular-nums}#tag b small{font:700 16px/1 inherit;font-family:inherit;margin-left:4px}
+
+#say{position:fixed;left:50%;top:max(22px,calc(env(safe-area-inset-top) + 12px));transform:translate(-50%,-8px);max-width:min(620px,calc(100vw - 32px));width:max-content;padding:10px 20px;border-radius:9px;background:var(--sinter);color:var(--ink);box-shadow:0 2px 14px #0005;font-size:17px;text-align:center;opacity:0;transition:opacity .35s,transform .35s;pointer-events:none;text-wrap:balance}
+#say.on{opacity:1;transform:translate(-50%,0)}
+.bar{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:10px;opacity:0;pointer-events:none;transition:opacity .5s}.bar.l{right:auto;flex-wrap:wrap;left:max(18px,env(safe-area-inset-left))}
+.play .bar{opacity:1;pointer-events:auto}
+.bar button{padding:0 18px;background:#07303fe6;color:#eef7f7;white-space:nowrap}.bar button:hover{background:#0b4c66}
+#book span{font-variant-numeric:tabular-nums;margin-left:7px;color:#ffd98a}#book{position:relative}#book.new::after{content:"";position:absolute;right:-3px;top:-3px;width:13px;height:13px;border-radius:50%;background:var(--mat);border:2px solid #fff}
+
+/* 日期、声音、两个小菜单 */
+#when{position:fixed;top:max(18px,env(safe-area-inset-top));opacity:0;transition:opacity .5s;pointer-events:none;left:max(18px,env(safe-area-inset-left));color:#fff;font:700 19px/1.35 var(--serif);text-shadow:0 1px 3px #000b,0 0 14px #0009}#when small{display:block;font:15px/1.4 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.tr{position:fixed;top:max(18px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));display:flex;gap:10px;opacity:0;pointer-events:none;transition:opacity .5s}.tr button{padding:0 16px;background:#07303fe6;color:#eef7f7;white-space:nowrap}.tr button:hover{background:#0b4c66}.play #when{opacity:1}.play .tr{opacity:1;pointer-events:auto}
+.menu{max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain;position:fixed;left:max(18px,env(safe-area-inset-left));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 54px);width:min(290px,calc(100vw - 36px));padding:6px;border-radius:12px;background:var(--sinter);box-shadow:0 3px 22px #0006}
+.menu button{display:block;width:100%;padding:9px 14px 10px;text-align:left;background:none;font-weight:700;font-size:17px;line-height:1.4}.hours{display:flex;gap:4px;padding-bottom:4px;margin-bottom:4px;border-bottom:1px solid #16201f30}#spots{left:auto;bottom:auto;right:max(18px,env(safe-area-inset-right));top:calc(max(18px,env(safe-area-inset-top)) + 54px)}.menu .hours button{padding:9px 0 10px;text-align:center;white-space:nowrap}.menu button:hover{background:#0b4c6618}.menu small{display:block;font-weight:400;font-size:15px;color:#46534f}
+.busy .bar.l button:not(#low),.busy #trip{opacity:.45;pointer-events:none}
+
+/* 显微镜 */
+#scope{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;padding:20px;background:#07181ed9;color:#eef7f7;text-align:center;overflow-y:auto}
+#lens{width:min(62vh,84vw,560px);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 10px #0b1113,0 0 60px #000}
+#seen{max-width:520px;text-wrap:balance}#seen b{display:block;font:700 21px/1.4 var(--serif);margin-bottom:3px}#scope div{display:flex;gap:10px;justify-content:center}#scope button{padding:0 20px;background:#eef7f7;color:#10201f}#scope button:hover{background:#fff}#scope #drop{background:none;color:#eef7f7;border:1.5px solid #8fb0b4}
+
+/* 切面 */
+#cut{position:fixed;inset:0;color:#eef7f7}#ink{position:absolute;inset:0;width:100%;height:100%;cursor:none;touch-action:none;outline:0;user-select:none;-webkit-user-select:none}
+#cutnum{position:absolute;left:0;top:0;padding:6px 13px 8px;border-radius:9px;background:#06161cd9;font-size:15px;line-height:1.45;pointer-events:none;white-space:nowrap}#cutnum b{display:block;font:900 27px/1.15 var(--serif);font-variant-numeric:tabular-nums;color:#ffd257}#cutnum small{font:600 15px/1 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin-left:6px;color:#eef7f7}
+#dock{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(980px,calc(100vw - 32px));padding:12px 16px 13px;border-radius:12px;background:#06161ce0}
+#cutsay{font-size:17px;line-height:1.5;min-height:1.5em;text-wrap:pretty}.row{display:flex;gap:18px;align-items:center;margin-top:8px}#strip{flex:1;display:grid;grid-template-columns:7.6em 1fr;column-gap:12px;align-items:center}#cuthour{font:700 17px/1.3 var(--serif);white-space:nowrap}
+.lane{position:relative}#daymap{display:block;width:100%;height:44px;border-radius:4px;image-rendering:auto;cursor:pointer}#laneh{position:absolute;inset:0;padding:0 12px;line-height:44px;font-size:15px;color:#c5dcdf;pointer-events:none}#laneh[hidden]{display:none}
+#now{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:#ffd257;pointer-events:none}#now::before{content:"";position:absolute;left:-6px;top:-7px;width:14px;height:14px;border-radius:50%;background:#ffd257}#now.moon,#now.moon::before{background:#cfdcf2}
+.ticks{grid-column:2;display:flex;justify-content:space-between;font-size:14px;line-height:1.3;margin-top:4px;color:#b9cfd2}.btns{display:flex;gap:8px}.btns button{padding:0 16px;background:#eef7f7;color:#10201f;white-space:nowrap}.btns button:hover{background:#fff}.btns button[aria-pressed=true]{background:#ffd257}.btns button:disabled{opacity:.4;cursor:default}.btns #shutcut{background:none;color:#eef7f7;border:1.5px solid #8fb0b4}
+.cutting .bar,.cutting #tag,.cutting #ring,.cutting #trip{display:none}.cutting #when{opacity:0}.cutting #say{z-index:9}
+#veil{position:fixed;z-index:5;inset:0;display:grid;place-items:center;background:#06161c;color:#dcebec;font:700 21px/1.5 var(--serif);opacity:0;pointer-events:none;transition:opacity .24s}#veil.on{opacity:1}
+
+/* 手记 */
+#note{position:fixed;top:0;right:0;bottom:0;width:min(452px,100vw);background:var(--sinter);overflow-y:auto;padding:max(22px,calc(env(safe-area-inset-top) + 10px)) 26px 96px;box-shadow:-6px 0 30px #0004;overscroll-behavior:contain;scrollbar-width:thin}
+#note header{display:flex;justify-content:space-between;align-items:center;gap:12px}#note h2{font:900 28px/1.2 var(--serif)}
+#note button{background:none;border:1.5px solid #6f8583;padding:0 16px}#note button:hover{background:#0000000f}
+#map{display:block;width:100%;aspect-ratio:7.4/3.1;margin-top:14px;border-radius:5px}
+.cap{font-size:15px;color:#46534f;margin-top:7px}
+#duo{margin-top:20px;padding-top:15px;border-top:1px solid #16201f30}#duo h3{font:700 20px/1.4 var(--serif)}
+.plot{--u:.4;--a:4.7em;--b:6.6em;position:relative;margin-top:10px;font-size:15px;line-height:1.3;touch-action:pan-y;cursor:ew-resize;outline-offset:6px;user-select:none;-webkit-user-select:none}.plot:focus-visible{outline:3px solid var(--sun)}
+.plot .r{display:grid;grid-template-columns:var(--a) 1fr var(--b);height:26px;align-items:center}.plot .n,.plot .v{white-space:nowrap}.plot .v{padding-left:10px;font-variant-numeric:tabular-nums;color:#46534f}.plot .g{height:34px;align-items:end;padding-bottom:4px}.plot .g .n{font:700 17px/1.3 var(--serif)}.plot .r.on .n,.plot .r.on .v{font-weight:700;color:var(--ink)}
+.plot .t{position:relative;height:26px;background:linear-gradient(90deg,#16201f24 1px,#0000 1px) 0 0/calc(100%/7.5) 100%}.plot .t i{position:absolute;top:7px;height:12px;border-radius:4px}
+.plot .x{position:relative;height:24px;margin:0 var(--b) 0 var(--a);border-top:1px solid #16201f60;font-size:14px;color:#46534f;font-variant-numeric:tabular-nums}.plot .x span{position:absolute;top:5px;transform:translateX(-50%)}
+.plot .line{position:absolute;top:8px;bottom:24px;width:2px;margin-left:-1px;left:calc(var(--a) + (100% - var(--a) - var(--b))*var(--u));background:var(--ink);pointer-events:none}.plot .line::after{content:"";position:absolute;left:-7px;bottom:-8px;width:16px;height:16px;border-radius:50%;background:var(--ink);border:2px solid var(--sinter)}
+#duo .out{display:grid;gap:2px;margin-top:10px;min-height:calc(2.4em + var(--rows,2)*1.65em);align-content:start}#duo .out b{font:900 24px/1.3 var(--serif)}#duo .out em{font-style:normal;font-weight:700;margin-right:10px}
+#qs{margin-top:18px}#qs li{padding:15px 0 16px;border-top:1px solid #16201f30}#qs h3{font:700 18.5px/1.4 var(--serif)}#qs p{margin-top:5px}#qs li:not(.done) p{color:#46534f}#qs small{display:block;margin-top:5px;font-size:14.5px;color:#5a6663}#qs .blank h3{color:#6a7673;font-family:inherit;font-weight:400;font-size:16px}
+.fine{margin:8px 0 20px;padding-top:16px;border-top:1px solid #16201f30;font-size:15px;line-height:1.65;color:#46534f}
+
+/* 开头 */
+#start{position:fixed;inset:0;display:flex;align-items:flex-end;background:linear-gradient(78deg,#07303ff2,#07303fc4 34%,#07303f00 66%);color:#eef7f7;padding:max(28px,5vh,env(safe-area-inset-top)) max(6vw,20px) max(28px,5vh,env(safe-area-inset-bottom));transition:opacity .65s;overflow-y:auto}
+#start.off{opacity:0;pointer-events:none}#start>div{max-width:500px;margin-top:auto}
+h1{font:900 clamp(50px,8vw,94px)/1.06 var(--serif);letter-spacing:.04em}
+#start .lead{font-size:clamp(17px,1.6vw,20px);line-height:1.7;margin-top:14px}
+#how{display:grid;grid-template-columns:auto 1fr;gap:5px 18px;margin:24px 0 26px}#how dt{color:#ffd98a;white-space:nowrap}#how dd{margin:0}
+#go{background:var(--mat);color:#231002;font-weight:700;font-size:19px;padding:0 34px;min-height:54px}#go:hover{background:#ff9238}.goes{display:flex;flex-wrap:wrap;gap:12px}.goes .to{padding:0 20px;min-height:54px;background:none;border:1.5px solid #8fb0b4;color:#eef7f7;white-space:nowrap}.goes .to:hover{background:#ffffff14}#load{min-height:54px;display:flex;align-items:center}
+.safe{margin-top:20px;font-size:15px;line-height:1.6;color:#cfe3e4}
+#oops{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:28px;background:var(--deep);color:#eef7f7;font-size:18px}
+@media(max-width:640px){#start{background:linear-gradient(0deg,#07303ff5,#07303fd6 52%,#07303f14 86%)}#note{top:auto;left:0;width:100%;height:78%;border-radius:14px 14px 0 0;padding:18px 18px 90px;box-shadow:0 -6px 30px #0005}.bar button{padding:0 13px}.bar{gap:7px;right:12px;bottom:max(14px,env(safe-area-inset-bottom))}.bar.l{left:12px}.menu{left:12px}#when{left:14px;font-size:17px}.tr{right:12px;gap:7px}.tr button{padding:0 12px}}
+@media(max-width:860px){.row{flex-direction:column;align-items:stretch;gap:10px}.btns button{flex:1;padding:0 8px}#dock{padding:10px 12px 12px;width:calc(100vw - 20px);bottom:max(10px,env(safe-area-inset-bottom))}#cutsay{font-size:16px;min-height:3em}#strip{grid-template-columns:1fr}.ticks{grid-column:1}#cuthour{margin-bottom:9px}#daymap{height:34px}#laneh{line-height:34px}}
+@media(max-width:1000px){#say{top:max(76px,calc(env(safe-area-inset-top) + 64px))}}
+@media(max-height:560px) and (min-width:641px){#how{margin:14px 0 16px}h1{font-size:46px}#start .lead{font-size:16px;margin-top:8px}.safe{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="热泉边的木栈道，跟前是六米长的一段水沟或台阶。拖动看四周，点水面量水温，滚轮蹲下凑近。右上角的按钮换个地方"></canvas>
+<div id="ring" hidden></div>
+<div id="tag" hidden><b><span id="deg">0</span><small>度</small></b><span id="who"></span><span id="pads" hidden><span><i id="phc"></i><span id="ph"></span></span><span><i id="gasc"></i><span id="gas"></span></span></span></div>
+<p id="say" role="status"></p>
+<p id="when">7 月 1 日　夏天<small>第 1 天</small></p>
+<div class="tr"><button id="trip" aria-expanded="false" aria-controls="spots">换个地方</button><button id="snd" aria-pressed="true">声音开</button></div>
+<div class="bar l"><button id="low">蹲下</button><button id="hand" aria-expanded="false" aria-controls="things">手边</button><button id="later" aria-expanded="false" aria-controls="waits">等一等</button></div>
+<div class="bar"><button id="book" aria-expanded="false">手记<span>0/18</span></button></div>
+<div id="spots" class="menu" aria-label="去哪儿" hidden><button id="p0">酸泉<small></small></button><button id="p1">台阶<small></small></button></div>
+<div id="things" class="menu" aria-label="手边的东西" hidden><button id="t1">黑布<small></small></button><button id="t2">玻片<small></small></button><button id="t7">木签<small></small></button><button id="t8">松果<small></small></button><button id="t3">切开看<small>切一刀，看毯子里一层一层的</small></button><button id="t4">金刚砂<small></small></button><button id="t6">拨开看<small>用镊子拨开一小块，看看底下</small></button><button id="t5">试纸<small></small></button></div>
+<div id="waits" class="menu" aria-label="等多久" hidden><div class="hours"><button id="h0"></button><button id="h1"></button><button id="h2"></button></div><button id="w1">等一天<small>过一夜</small></button><button id="w2">等一周<small>坝会塌，也会新长起来</small></button><button id="w3">等到秋天<small></small></button><button id="w4">等下一场冰雹<small></small></button></div>
+<section id="cut" aria-label="毯子的切面" hidden>
+  <canvas id="ink" tabindex="0" aria-label="切面。移动鼠标扎氧气针，滚轮推近，拖动挪地方"></canvas>
+  <div id="cutnum"></div>
+  <div id="dock"><p id="cutsay" role="status"></p><div class="row"><div id="strip"><span id="cuthour"></span><div class="lane"><canvas id="daymap" width="144" height="26" role="img" aria-label="这一天里，毯子每个深度有多少氧气。点一下，走到那个钟点"></canvas><span id="laneh">太阳一走，这里就画出来</span><i id="now"></i></div><div class="ticks"><span>0 点</span><span>6 点</span><span>中午</span><span>18 点</span><span>24 点</span></div></div><div class="btns"><button id="run">让太阳走</button><button id="palm">用手遮住光</button><button id="shutcut">合上</button></div></div></div>
+</section>
+<div id="veil"><p id="road" role="status"></p></div>
+<section id="scope" role="dialog" aria-label="显微镜底下的玻片" hidden><canvas id="lens" role="img" aria-label="圆形视野里一些杆状和丝状的细菌"></canvas><p id="seen"></p><div><button id="keep">放回水里</button><button id="drop">收起来</button></div></section>
+
+<section id="note" aria-label="手记" hidden>
+  <header><h2>手记</h2><button id="shut">合上</button></header>
+  <canvas id="map" role="img" aria-label="水温图：你量过的地方会显出颜色和度数"></canvas>
+  <p class="cap"><span id="mapcap"></span><span id="none">量过的地方才会显出颜色。</span></p>
+  <div id="duo" hidden><h3>对着看</h3><p class="cap">左边烫，右边凉，只画你量过的。把那根线拖一拖，看同一个温度，各处住着谁。</p><div class="plot" tabindex="0" role="slider" aria-label="水温" aria-valuemin="15" aria-valuemax="90" aria-valuenow="60"></div><p class="out"></p><p class="cap sum"></p></div>
+  <ol id="qs"></ol>
+  <p class="fine" id="fine"></p>
+  <button id="wipe">擦掉，从头来</button>
+</section>
+
+<div id="start"><div>
+  <h1>七十三度</h1>
+  <p class="lead">黄石的三个地方：一条碱泉，一条酸泉，一面天天在长的石头台阶。水都滚烫，一路变凉，每凉几度，就换一批住户。水不一样，来住的也不一样。日子由你往前拨，雪会来，坝会塌，石头会长高。</p>
+  <dl id="how"></dl>
+  <p id="load">正在放水…</p>
+  <div class="goes"><button id="go" hidden>开始</button><button id="go2" class="to" hidden>先去酸泉</button><button id="go3" class="to" hidden>先去石灰华台阶</button></div>
+  <p class="safe">动手只在游戏里。真的热泉，一步也别踏出木栈道，水和藻毯都别碰。</p>
+</div></div>
+<div id="oops" hidden></div>
+<script>
+document.getElementById('how').innerHTML = (matchMedia('(pointer: coarse)').matches ? [['拖一下', '看四周'], ['点木板', '走过去'], ['点水面', '量水温'], ['两指张开', '蹲下，再凑近'], ['等一等', '让日子往前走']] : [['拖动', '看四周'], ['点木板', '走过去，W A S D 也行'], ['点水面', '量水温'], ['滚轮往前', '蹲下，再凑近'], ['等一等', '让日子往前走']]).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('');
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

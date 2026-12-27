@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>七十三度</title>
+<meta name="claude:search" content="一份生态游戏的设计稿，主角是黄石碱性热泉边一条六米长的水沟。最上面是能动手的俯视小模型：改水量、放石头、盖黑布、换季节、下冰雹，看水温和藻毯怎么变。往下是谁住在哪、水蝇吃穿藻毯坝的故事、可拖动的切面、生态规则、玩法、资产清单、分步计划和资料出处。画面是蓝、白、黄、橙、褐的色带。也可以叫热泉生态模拟、微生境游戏设计文档。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&display=swap">
+<style>
+:root{color-scheme:light;--pool:#0b4c66;--deep:#07303f;--sinter:#f3f6f5;--ink:#16201f;--sun:#f4d14a;--mat:#ea7d22;--rust:#54260f;--moss:#20271a;--serif:"Noto Serif SC","Songti SC",STSong,SimSun,serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:12px}
+body{margin:0;background:var(--deep);color:var(--ink);font:16.5px/1.72 -apple-system,"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:900;line-height:1.16;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5vw,60px);letter-spacing:.05em}h2{font-size:clamp(28px,3.5vw,42px)}h3{font-size:20px;font-weight:700;line-height:1.35}
+p{margin:0;max-width:38em;text-wrap:pretty}a{color:inherit;text-underline-offset:3px}ul,ol{margin:0;padding:0;list-style:none}
+.band{position:relative;padding:clamp(52px,6.5vw,96px) max(5vw,16px) clamp(76px,9vw,136px)}
+.in{max-width:1180px;margin:0 auto}.in>h2+p{margin-top:16px}
+.edge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(26px,4vw,60px);display:block}
+.scroll{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#8fa8a0 transparent}
+
+/* 顶上：题目和能动手的水沟 */
+.top{background:linear-gradient(var(--pool),#0a4157);color:#eaf6f7;padding:clamp(20px,2.6vw,34px) max(5vw,16px)}
+.top p{max-width:47em}.top .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px clamp(24px,4vw,64px);align-items:end}
+.stage{position:relative;height:clamp(236px,43vw,57vh);min-height:236px;overflow:hidden;background:#d9e2df;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#flies{pointer-events:none}
+.stage button{position:absolute;padding:0;border:0;background:none;touch-action:none;cursor:grab;transform:translate(-50%,-50%);border-radius:50%}
+.stage button:active{cursor:grabbing}.stage button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #0008}
+#pin{width:44px;height:44px;z-index:3}#pin::before{content:"";position:absolute;inset:13px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1.5px #0009,inset 0 0 0 1.5px #0009}
+#pin b{position:absolute;left:34px;top:-8px;padding:1px 8px;border-radius:14px;background:#fff;color:#111;font:700 15px/1.6 inherit;font-family:inherit;white-space:nowrap;box-shadow:0 1px 5px #0005;font-variant-numeric:tabular-nums}#pin.left b{left:auto;right:34px}
+#tarp{border-radius:2px;cursor:ew-resize;transform:none}
+#tag{position:absolute;color:#fff;font-weight:700;font-size:15px;line-height:1.2;text-shadow:0 0 4px #000b,0 1px 2px #000c;pointer-events:none;white-space:nowrap;transform:translate(10px,-50%)}
+#oops{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:#d9e2df}
+.desk{background:var(--deep);color:#e6f1f1;padding:18px max(5vw,16px) clamp(64px,7vw,104px);position:relative}
+.read{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.5fr) auto;gap:8px clamp(18px,3vw,44px);align-items:start}
+.read strong{font:900 clamp(30px,3.4vw,42px)/1.1 var(--serif);font-variant-numeric:tabular-nums;white-space:nowrap}.read #who{display:block;color:#bfd9da;font-size:15.5px;line-height:1.5}
+#say{min-height:3.4em;padding-top:4px}.read .days{text-align:right;color:#bfd9da;font-size:15.5px;line-height:1.55;white-space:nowrap;font-variant-numeric:tabular-nums}.days b{display:block;color:#fff;font-size:20px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px 14px;margin-top:14px;align-items:center}
+.ctl button,.ctl label,.seg{min-height:44px;border-radius:9px;font:inherit;font-size:16px;color:inherit}
+.ctl button{border:1.5px solid #6fa0a8;background:none;padding:0 16px;cursor:pointer}.ctl button:hover{background:#ffffff14}.ctl button[aria-pressed=true]{background:#eaf6f7;border-color:#eaf6f7;color:#07303f}
+.ctl button:focus-visible,.ctl input:focus-visible,nav a:focus-visible,#cutx:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.seg{display:inline-flex}.seg button{border-radius:0;margin-left:-1.5px}.seg button:first-child{border-radius:9px 0 0 9px;margin:0}.seg button:last-child{border-radius:0 9px 9px 0}
+.ctl label{display:inline-flex;align-items:center;gap:12px}
+input[type=range]{appearance:none;-webkit-appearance:none;color:inherit;width:clamp(130px,15vw,200px);height:44px;margin:0;background:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:currentColor;opacity:.75}input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:currentColor;opacity:.75}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--mat);border:3px solid #fff;box-shadow:0 1px 4px #0006}input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--mat);border:3px solid #fff}
+nav{display:flex;gap:4px 22px;margin-top:22px;padding:2px 2px 4px;white-space:nowrap;color:#bfd9da}nav a{flex:none;display:inline-flex;align-items:center;min-height:44px}
+
+/* 往下，一段比一段凉 */
+.white{background:var(--sinter)}.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px clamp(24px,4vw,56px);margin-top:34px}.why h3{margin-bottom:6px}
+.sun{background:var(--sun);color:#201a06}
+.temps{margin-top:34px;position:relative}.temps .rib{height:clamp(46px,6vw,74px);border-radius:4px;position:relative}
+.temps .tick{position:absolute;top:100%;transform:translateX(-50%);font-size:14px;line-height:1.7;font-variant-numeric:tabular-nums}
+.temps .name{position:absolute;top:50%;transform:translate(-50%,-50%);font-weight:700;font-size:clamp(14px,1.5vw,18px);white-space:nowrap}.temps ol{margin-top:38px;display:grid;gap:15px}.temps li{position:relative}.temps li p{max-width:none;line-height:1.5}.temps li b{font-size:17px}.temps li strong{font:900 24px/1.1 var(--serif);margin-right:8px;font-variant-numeric:tabular-nums}
+.temps i{display:block;height:9px;margin-top:5px;border-radius:5px 0 0 5px}
+.orange{background:var(--mat);color:#241003}
+.dams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:34px;border-radius:6px;overflow:hidden;background:#fbe3c8}.dams svg{display:block;width:100%;height:auto}.dams p{padding:12px 18px 20px;color:#2b1507}
+.rust{background:var(--rust);color:#fbeadd}
+.cutbox{margin-top:28px;border-radius:6px;overflow:hidden;background:linear-gradient(#cfe0e4,#eef2ee)}#cut{display:block;width:100%;height:clamp(290px,40vw,470px)}
+.cutctl{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-top:10px}.cutctl input{width:min(420px,100%);flex:1 1 220px;max-width:420px}
+.cams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px clamp(24px,4vw,56px);margin-top:26px}
+.moss{background:var(--moss);color:#eef1e4}
+.loop{margin-top:26px}.loop svg{display:block;width:100%;max-width:940px;min-width:620px;height:auto}
+table{width:100%;border-collapse:collapse;margin-top:26px;font-size:16px;line-height:1.55}th,td{text-align:left;vertical-align:top;padding:13px 18px 13px 0;border-top:1px solid #6b7558}th{font-weight:700;border:0;color:#d9dfc4}td:first-child{font-weight:700;white-space:nowrap}td:last-child{color:#c3cbad}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:32px;border-top:3px solid var(--ink)}.steps li{padding:16px 18px 0 0;position:relative}.steps li::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:var(--mat);box-shadow:0 0 0 3px var(--ink)}.steps h3{font-size:24px;font-weight:900}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px clamp(28px,5vw,72px);margin-top:46px}.two ul,.two ol{margin-top:10px}.two li{padding:9px 0;border-top:1px solid #16201f2e}.two .q{counter-reset:q}
+.pool{background:var(--pool);color:#eaf6f7}
+.phase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px clamp(20px,3vw,40px);margin-top:32px}.phase li{padding-top:16px;border-top:5px solid #7fb4bd}.phase li:first-child{border-color:var(--mat)}.phase h3{font-size:22px;margin-bottom:8px}.phase small{display:block;margin-top:12px;font-size:15px;line-height:1.6;color:#bfe0e4}
+.end{background:var(--sinter);padding-bottom:64px}.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin-top:28px}.tri ul{margin-top:10px}.tri li{padding:9px 0;border-top:1px solid #16201f2e;font-size:16px;line-height:1.6}
+.safe{margin-top:44px;padding:20px 24px;background:#ffe3d3;max-width:none;border-radius:6px}.src{margin-top:14px;columns:2;column-gap:clamp(28px,5vw,64px);font-size:15px;line-height:1.6}.src li{break-inside:avoid;padding:7px 0;overflow-wrap:anywhere}
+@media(max-width:900px){.dams,.phase{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr);border-top:0;border-left:3px solid var(--ink);margin-left:8px}.steps li{padding:0 0 22px 24px}.steps li::before{top:9px;left:-9px}.why,.cams,.tri{grid-template-columns:minmax(0,1fr)}.read{grid-template-columns:minmax(0,1fr) auto}#say{grid-column:1/-1;order:3}}
+@media(max-width:640px){.top .in,.two{grid-template-columns:minmax(0,1fr)}.src{columns:1}thead{display:none}tr{display:grid;padding:14px 0;border-top:1px solid #6b7558}td{border:0;padding:2px 0 2px 5.2em}td:first-child{padding-left:0;font-size:18px}td[data-l]::before{content:attr(data-l);float:left;margin-left:-5.2em;color:#aab391}.stage{height:62vw}.temps li p{padding-left:0!important;text-align:left!important}}
+@media(max-width:520px){.dams{grid-template-columns:minmax(0,1fr)}.phase{grid-template-columns:minmax(0,1fr)}.ctl .seg{width:100%}.ctl .seg button{flex:1;padding:0 6px}.ctl label{width:100%}.ctl label input{flex:1}.ctl>button{flex:1 1 40%}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="in">
+  <h1>七十三度</h1>
+  <p>下一个生态游戏的设计稿：黄石一条热水沟，六米长。水从 88 度一路变凉，每凉几度就换一批住户。73 度是条界线，再烫，靠光合作用过活的就住不下了。先玩玩看。</p>
+</div></header>
+
+<div class="stage" id="stage" aria-label="热水沟的俯视图，水从左往右流">
+  <canvas id="view"></canvas><canvas id="flies"></canvas>
+  <div id="tag">73 度</div>
+  <button id="tarp" hidden aria-label="黑布，左右拖动，移上去可以掀开看"></button>
+  <button id="rock" hidden aria-label="石头，拖动或按方向键移动"></button>
+  <button id="pin" aria-label="温度计，拖动或按方向键移动"><b>…</b></button>
+</div>
+
+<div class="desk"><div class="in">
+  <div class="read">
+    <div><strong id="deg">…</strong><span id="who">温度计插在圆圈那里</span></div>
+    <p id="say" role="status">白的地方太烫，只有粉色细丝这样的细菌住得下。点一下水沟，把温度计插过去。</p>
+    <div class="days"><b id="day">第 0 天</b><span id="tip"></span></div>
+  </div>
+  <div class="ctl">
+    <label for="flow">水量 <input id="flow" type="range" min="0.4" max="1.8" step="0.05" value="1"></label>
+    <div class="seg" role="group" aria-label="季节"><button id="s0" aria-pressed="true">夏天</button><button id="s1" aria-pressed="false">冬天</button></div>
+    <button id="bRock" aria-pressed="false">放块石头</button>
+    <button id="bTarp" aria-pressed="false">盖上黑布</button>
+    <button id="bHail">下场冰雹</button>
+    <div class="seg" role="group" aria-label="时间快慢"><button id="t0" aria-pressed="false">停住</button><button id="t1" aria-pressed="true">一秒一天</button><button id="t7" aria-pressed="false">一秒一周</button></div>
+    <button id="bNew">重来</button>
+  </div>
+  <nav class="scroll" aria-label="这一页有什么"><a href="#why">为什么去热泉</a><a href="#who-lives">谁住在哪</a><a href="#dam">水蝇和坝</a><a href="#scene">场景和切面</a><a href="#rules">生态规则</a><a href="#play">怎么玩</a><a href="#build">要做的东西</a><a href="#plan">分几步做</a><a href="#truth">真的和猜的</a></nav>
+</div></div>
+
+<section class="band white" id="why"><div class="in">
+  <h2>海边做过好几遍了，这回去热泉</h2>
+  <p>没做过的生境还有好多，先选热泉，因为它最适合「动手看」。</p>
+  <div class="why">
+    <div><h3>颜色就是温度计</h3><p>住户换了，颜色就换了。不用看数据，蹲下就能看出这里是七十度还是四十度。</p></div>
+    <div><h3>几步路就是一个完整的世界</h3><p>烫水里的细菌，靠光的藻毯，吃藻毯的水蝇，吃水蝇的水螨和蜘蛛，都挤在一条沟里。</p></div>
+    <div><h3>动一样，会绕一圈回来</h3><p>水改了藻毯，藻毯长厚了又改了水。放一块石头，过几周整段沟都不一样。</p></div>
+  </div>
+</div></section>
+
+<section class="band sun" id="who-lives"><div class="in">
+  <h2>谁住在哪，水温说了算</h2>
+  <p>每条线的左端，是这种住户受得了的最高水温。水往右流，越流越凉。中间那段橙色也是蓝细菌，大晴天最橙，那是它们的防晒。</p>
+  <div class="temps"><div class="rib" id="rib"></div><ol id="folk"></ol></div>
+</div></section>
+
+<section class="band orange" id="dam"><div class="in">
+  <h2>水蝇会吃穿自己的坝</h2>
+  <p>1976 年，柯林斯、米切尔和维格特在黄石的碱性泉边记下了这件事。上面那条沟里也在发生：找藻毯露出水面的地方，黑点就是水蝇。图里的度数是示意。</p>
+  <div class="dams" id="dams"></div>
+</div></section>
+
+<section class="band rust" id="scene"><div class="in">
+  <h2>场景：六米长，两米半宽</h2>
+  <p>照着黄石的章鱼泉和蘑菇泉编的，沟的形状是虚构的。拖下面的滑块，换个地方切一刀。这张切面和最上面是同一条沟，你在上面动了什么，这里也会变。</p>
+  <div class="cutbox"><canvas id="cut" role="img" aria-label="水沟的切面，能看到硅华、底毯、靠光的一层和水"></canvas></div>
+  <div class="cutctl"><label for="cutx">切在哪儿</label><input id="cutx" type="range" min="0.06" max="0.97" step="0.01" value="0.5"><span id="cutat"></span></div>
+  <div class="cams">
+    <div><h3>蹲着看</h3><p>镜头离地一米，从木栈道边蹲到水边。一眼看得到整排颜色。</p></div>
+    <div><h3>拿放大镜看</h3><p>贴到水面上方十厘米。细丝在水里甩，水蝇在毯子上走，卵是一粒粒的。</p></div>
+    <div><h3>切开看</h3><p>就是上面这张图。藻毯一层一层的，光只照得进最上面大约一毫米。</p></div>
+  </div>
+</div></section>
+
+<section class="band moss" id="rules"><div class="in">
+  <h2>生态规则：四样东西绕成圈</h2>
+  <p>黄箭头是它们自己在转，白箭头是外面能插手的地方。</p>
+  <div class="loop scroll" id="loop"></div>
+  <table><thead><tr><th>你做什么</th><th>马上</th><th>几天以后</th><th>几个月以后</th><th>依据</th></tr></thead><tbody id="rows"></tbody></table>
+</div></section>
+
+<section class="band white" id="play"><div class="in">
+  <h2>怎么玩：不计分，不计时</h2>
+  <ol class="steps">
+    <li><h3>蹲下</h3><p>先看，找一个「怎么会这样」。</p></li>
+    <li><h3>量</h3><p>温度计插哪儿，手记里那张水温图就补上哪儿。</p></li>
+    <li><h3>动一样</h3><p>石头、黑布、闸板。一次只动一样，才知道是谁干的。</p></li>
+    <li><h3>等</h3><p>跳过一天、一周、一季。水温当场变，住户过几天才搬。</p></li>
+    <li><h3>记</h3><p>看见了，手记自己添一笔：先是问题，再是答案。</p></li>
+  </ol>
+  <div class="two" id="build">
+    <div><h3>第一步要做的</h3><ul id="must"></ul></div>
+    <div><h3>以后再加的</h3><ul id="later"></ul></div>
+    <div><h3>手记，第一步先有这六条</h3><ol id="asks"></ol></div>
+    <div><h3>让时间走起来以后，再加六条</h3><ol id="asks2"></ol></div>
+  </div>
+</div></section>
+
+<section class="band pool" id="plan"><div class="in">
+  <h2>分四步，先做小的</h2>
+  <ol class="phase">
+    <li><h3>一条能蹲着看的水沟</h3><p>3D 的六米水沟，夏天，白天。能走、能蹲、能量、能放石头，先有六条手记。</p><small>做完要回答：蹲在水边看，好不好玩？不好玩就停在这里改。</small></li>
+    <li><h3>让时间走起来</h3><p>四季、黑布、玻片、冰雹，水蝇的一辈子，再加六条手记。</p><small>检查：一条没人动过的沟跑上十年，不会死光，也不会一成不变。</small></li>
+    <li><h3>切开看</h3><p>放大镜和切面。白天毯子里冒氧气，天黑后很快用光，早上再来。</p><small>检查：每一层的说明都找得到出处。</small></li>
+    <li><h3>去另一条泉</h3><p>酸性泉单独做一个地方，住户全换一套，和这条对着看。再往后是石灰华台阶。</p><small>规矩：两条泉的住户绝不混在一起。</small></li>
+  </ol>
+</div></section>
+
+<section class="band end" id="truth"><div class="in">
+  <h2>哪些是真的，哪些是我猜的</h2>
+  <div class="tri">
+    <div><h3>查到的</h3><ul id="real"></ul></div>
+    <div><h3>简化的</h3><ul id="simple"></ul></div>
+    <div><h3>猜的，做之前要再查</h3><ul id="guess"></ul></div>
+  </div>
+  <p class="safe"><b>动手只在游戏里。</b>真的热泉，一步也别踏出木栈道，水和藻毯都别碰。黄石公园说，热泉伤过、害死过的人，比园里任何别的自然景物都多。</p>
+  <h3 style="margin-top:44px">资料</h3>
+  <ol class="src" id="src"></ol>
+</div></section>
+
+<script src="spring.js"></script>
+<script src="look.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// 藻毯的颜色跟着水温走，和 look.js 里的一样
+const RAMP = [[20, 45, 38, 22], [30, 64, 41, 20], [42, 107, 42, 14], [50, 178, 68, 11], [57, 224, 111, 15], [64, 204, 138, 28], [69, 168, 149, 48], [73, 222, 201, 102], [77, 240, 236, 214], [83, 240, 214, 206], [92, 226, 240, 240]];
+const hue = t => { let i = 1; while (i < RAMP.length - 1 && t > RAMP[i][0]) i++; const a = RAMP[i - 1], b = RAMP[i], f = clamp((t - a[0]) / (b[0] - a[0])); return `rgb(${[1, 2, 3].map(k => a[k] + (b[k] - a[k]) * f | 0)})`; };
+
+/* 固定的内容 */
+const pos = t => (92 - t) / 70 * 100;
+$('rib').style.background = `linear-gradient(90deg,${[92, 85, 80, 76, 73, 69, 64, 57, 50, 43, 36, 30, 22].map(t => `${hue(t)} ${pos(t).toFixed(1)}%`)})`;
+$('rib').innerHTML = [90, 80, 73, 60, 50, 40, 30].map(t => `<span class="tick" style="left:${pos(t)}%">${t}°</span>`).join('') + [[87, '白和粉', 0], [70, '黄绿', 1], [57, '橙', 1], [44, '褐', 1], [28, '深褐', 1]].map(([t, w, l]) => `<span class="name" style="left:${pos(t)}%;color:${l ? '#fff' : '#3a2a26'}">${w}</span>`).join('');
+$('folk').innerHTML = [
+  [91, '水里的细菌', '泉眼里就有。插一片玻璃，85 度的水里两天就长满一层', '#7d9aa0'],
+  [88, '粉色细丝', '扎根在急水里的细菌，离泉眼两米就开始有了', '#d6776a'],
+  [73, '聚球藻', '最耐烫的光合住户，73 到 75 度封顶。再往下游，颜色都归藻毯管', '#6f7a1c'],
+  [50, '动物', '水蝇、蜘蛛、芝麻大的介形虫，最多受得了 48 到 51 度', '#7a2f12'],
+  [40, '水蝇的卵和幼虫', '只在够凉、又露出水面的毯子上', '#4c2410'],
+  [32, '眉藻', '深褐色的蓝细菌，再凉就归它了', '#2a2413']
+].map(([t, n, d, c]) => { const a = pos(t), r = a > 56; return `<li><p style="${r ? 'text-align:right' : `padding-left:${a}%`}"><strong>${t}°</strong><b>${n}</b> ${d}</p><i style="margin-left:${a}%;background:linear-gradient(90deg,${c} 45%,${c}00)"></i></li>`; }).join('');
+
+const fly = (x, y, s = 1, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M-3 3l-5 5M0 4l-1 6M4 3l5 5" stroke="#1b120c" stroke-width="1.4" fill="none"/><ellipse rx="8" ry="4.6" fill="#1b120c"/><circle cx="9" cy="-1" r="3.8" fill="#3b1d10"/><path d="M3-3C-4-9-14-7-15-3-10 0-3 0 3-3Z" fill="#fff" opacity=".72"/></g>`;
+const grub = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-8 0Q0-6 8 0" stroke="#fff0cf" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="8" cy="0" r="2" fill="#5a2a10"/></g>`;
+const dam = (n, words) => {
+  const top = [116, 78, 96, 140][n], lvl = [104, 104, 104, 102][n], body = [`M76 164C104 160 112 ${top} 150 ${top}S206 162 232 164Z`, `M66 164C96 158 104 ${top} 150 ${top}S212 158 242 164Z`, `M66 164C90 158 98 110 116 104q8 14 16 2q9-16 18-4q6 16 16 4q12-8 18 8C196 138 220 160 242 164Z`, `M70 164C100 158 120 146 150 146S210 160 238 164Z`][n], hot = n === 3;
+  return `<div><svg viewBox="0 0 300 206" role="img" aria-label="${words}"><rect width="300" height="206" fill="#fbe3c8"/>${[40, 246].map((x, i) => `<path d="M${x} ${lvl - 14}q-12-14 0-28t0-28" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity="${n === 1 && i ? .5 : .85}"/>`).join('')}
+  <path d="M0 ${lvl}H300V170H0Z" fill="#6db7c6"/><path d="M0 ${lvl}H300" stroke="#e9fbff" stroke-width="3"/>
+  <path d="${body}" fill="#a8450f"/><path d="${body}" fill="none" stroke="${n === 1 ? '#6d4322' : n === 3 ? '#e59a2e' : '#dd8a1f'}" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M0 162Q80 156 150 163T300 162V206H0Z" fill="#fbfaf5"/><path d="M0 176Q80 170 150 177T300 176M0 190Q80 184 150 191T300 190" stroke="#d8d2c2" stroke-width="2" fill="none"/>
+  ${n === 0 ? '<path d="M128 90H92m8-7-9 7 9 7M172 90h36m-8-7 9 7-9 7" stroke="#0a4a63" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M150 148v-22m-7 8 7-9 7 9" stroke="#ffd98a" stroke-width="4" fill="none" stroke-linecap="round"/>' : ''}
+  ${n === 1 ? fly(130, 70, 1.15, -8) + fly(172, 74, 1, 14) + fly(112, 30, .8, -30) + [140, 148, 156, 162].map((x, i) => `<ellipse cx="${x}" cy="${79 + i % 2 * 2}" rx="3.4" ry="2.2" fill="#fff0cf"/>`).join('') : ''}
+  ${n === 2 ? grub(120, 124, 20) + grub(150, 118, -14) + grub(178, 128, 30) + grub(136, 144, -8) + grub(166, 148, 12) + fly(206, 70, .9, 10) : ''}
+  ${n === 3 ? `<g opacity=".6">${grub(92, 112, 60)}${grub(212, 116, 110)}</g><path d="M20 82h52m-10-8 11 8-11 8M228 82h52m-10-8 11 8-11 8" stroke="#0a4a63" stroke-width="4" fill="none" stroke-linecap="round"/>` : ''}
+  <g font-family="inherit" font-weight="800" font-size="23"><text x="14" y="140" fill="#06303f">58°</text><text x="150" y="${hot ? 136 : [142, 122, 0, 0][n] || -30}" text-anchor="middle" fill="${hot ? '#06303f' : '#ffe9cf'}">${hot ? '58°' : n === 0 ? '' : '36°'}</text></g></svg><p>${words}</p></div>`;
+};
+$('dams').innerHTML = ['藻毯越长越厚，快顶到水面了，热水只好往两边绕。', '绕开以后，坝上凉到 40 度以下。水蝇这才敢来产卵。', '幼虫就吃这块毯子，把给自己挡热水的坝吃出了洞。', '热水漫回来，剩下的幼虫烫死了。藻毯从头再长。'].map((w, i) => dam(i, w)).join('');
+
+$('loop').innerHTML = `<svg viewBox="150 0 860 322" role="img" aria-label="水流决定水温，水温决定哪里长藻毯、哪里来水蝇，藻毯长厚了会挡水流，水蝇把藻毯吃薄。石头和闸板改水流，季节和风改水温，黑布挡住阳光"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="16" markerHeight="16" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#f4d14a"/></marker><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#fff"/></marker></defs>
+<g fill="none" stroke="#f4d14a" stroke-width="3.5" marker-end="url(#ar)"><path d="M362 112H598"/><path d="M652 160L540 222"/><path d="M420 222L308 160"/><path d="M728 160L840 222"/><path d="M808 270H572"/></g>
+<g fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" marker-end="url(#ah)"><path d="M270 36V66"/><path d="M690 36V66"/><path d="M312 270H388"/></g>
+<g font-family="inherit" text-anchor="middle"><g font-weight="800" font-size="24" fill="#fff">${[[270, 112, '水流', '#3f8ea3'], [690, 112, '水温', '#c9571c'], [480, 270, '藻毯', '#97780f'], [900, 270, '水蝇', '#565d43']].map(([x, y, w, c]) => `<rect x="${x - 82}" y="${y - 40}" width="164" height="80" rx="40" fill="${c}"/><text x="${x}" y="${y + 9}">${w}</text>`).join('')}</g>
+<g font-size="17" fill="#eef1e4"><text x="480" y="98">水多，热得远</text><text x="614" y="208" text-anchor="start">73 度以下才长</text><text x="346" y="208" text-anchor="end">长厚了就挡水</text><text x="802" y="182" text-anchor="start">40 度以下才来</text><text x="690" y="298">把它吃薄</text><text x="270" y="24">石头、闸板</text><text x="690" y="24">季节、风</text><text x="302" y="276" text-anchor="end">黑布挡住阳光</text></g></g></svg>`;
+$('rows').innerHTML = [
+  ['关小水', '凉得更快，73 度线退向泉眼', '颜色一截截往上游搬', '露出来的白地重新长满', '水温看布洛克，快慢是模型算的'],
+  ['开大水', '热水冲得更远', '被烫到的藻毯死掉，露出白底', '整排颜色往下游挪了一截', '同上'],
+  ['放块石头', '水绕开走，两边变急', '石头背后变凉，颜色变深', '慢水里藻毯越积越厚', '全是模型算的'],
+  ['盖上黑布', '水温不变，只是没了光', '七十度的地方，40 小时少一半，一周后只剩粉红底毯', '掀开后慢慢长回来', '布洛克 1978'],
+  ['换成冬天', '凉得更快，整排颜色往泉眼缩', '雪一直盖到暖水边', '藻毯还在，水蝇也还在', '布洛克 1978、USGS'],
+  ['下场冰雹', '藻毯全打碎了', '只剩白底', '不到半年长回原样', '布洛克 1978'],
+  ['等到天黑', '光合停了', '毯子里的氧气很快用光，早上又有了', '每天来一遍', '斯特努 2006、2008']
+].map(r => `<tr>${r.map((c, i) => `<td${i ? ` data-l="${['', '马上', '几天后', '几个月后', '依据'][i]}"` : ''}>${c}</td>`).join('')}</tr>`).join('');
+const list = (id, a) => $(id).innerHTML = a.map(t => `<li>${t}</li>`).join('');
+list('asks', ['藻毯的边为什么是个 V 字？横着量三下', '粉色细丝住在几度的水里？', '同一条沟，为什么一截黄一截橙？', '石头背后的水凉了几度？', '露出水面的毯子，摸着多凉？', '水蝇为什么偏挑坝上产卵？']);
+list('asks2', ['白的地方真的什么都没有吗？插片玻璃，两天后来看', '黑布底下剩下了谁？', '掀开以后，谁先回来？', '坝是谁拆的？', '水蝇钻进 43 度的水里，怎么没烫死？', '大雪天，谁还醒着？']);
+list('must', ['水沟：硅华底、深槽、浅滩，一段木栈道', '水：会流、会反光、会冒热气，水温一格一格算', '藻毯：六种颜色，薄膜、细丝、厚垫三种手感', '粉色细丝，在急水里甩', '水蝇的成虫和卵', '温度计、三块石头', '手记本：一张慢慢补全的水温图，六条问答', '声音：水声、小气泡、风']);
+list('later', ['水蝇的幼虫和蛹，吃它们的水螨和蜘蛛', '黑布架、玻片、闸板、冰雹', '雪、冰边、冬天的浓雾', '放大镜、切面、毯子里白天黑夜的氧气', '长在暖缝里的罗斯剪股颖、泉边的虎甲', '一眼泉干掉，再活过来。蘑菇泉 1969 年初就断过流', '酸性泉那一整套住户，另开一个地方']);
+list('real', ['肉眼看得到的藻毯，最烫只到 73 到 75 度', '沟边比沟中间凉，所以藻毯的边是 V 字形', '章鱼泉的泉眼 91 度，偏碱，pH 8.2', '白、粉、黄、黄绿、橙、褐，各自对应的水温', '黑布实验、冰雹、水蝇吃坝，都有人记过', '水蝇一年到头都在']);
+list('simple', ['一格五厘米，水当成在一块深浅不一的海绵里流', '散热只看水面大小和季节，没有单独算风', '藻毯只分两层，每层当成一种东西', '藻毯长厚、幼虫吃坝的快慢，是我调出来的', '水蝇画大了好几倍，切面的高低也放大了']);
+list('guess', ['石头背后的样子，是模型推的，没找到照片对', '一座坝多久塌一次', '冬天浅水边结冰、盖雪的范围', '每块颜色里各种细菌占多少']);
+$('src').innerHTML = [
+  ['布洛克 1978，《嗜热微生物与高温下的生命》，全文', 'https://digital.library.wisc.edu/1711.dl/BRXDVT4U5K7GQ8I'],
+  ['纽金特等 2015，黄石热泉的颜色和水温对照', 'https://www.montana.edu/jshaw/documents/YNP%20pool%20colors%20-%20Nugent%20et%20al%20-%20AO2015.pdf'],
+  ['黄石公园：热泉里的生物群落', 'https://www.nps.gov/yell/learn/nature/thermophilic-communities.htm'],
+  ['美国地质调查局：光合作用的边缘', 'https://www.usgs.gov/observatories/yvo/news/where-pigment-ends-photosynthetic-fringe-and-upper-temperature-limit'],
+  ['美国地质调查局：热泉边的动物', 'https://www.usgs.gov/observatories/yvo/news/wildlife-yellowstone-national-parks-thermal-basins'],
+  ['卡尔顿学院：章鱼泉', 'https://serc.carleton.edu/microbelife/topics/octopusspring/index.html'],
+  ['柯林斯、米切尔、维格特 1976，碱性泉水蝇和藻毯（摘要）', 'https://agris.fao.org/search/en/records/65dec9ac0f3e94b9e5d15e92'],
+  ['柯林斯 1977，三种水蝇怎么分地盘（摘要）', 'https://doi.org/10.4039/Ent109415-3'],
+  ['斯特努等 2006，藻毯里一天的氧气（PubMed）', 'https://doi.org/10.1073/pnas.0507513103'],
+  ['斯特努等 2008，天亮以后（PubMed）', 'https://doi.org/10.1038/ismej.2007.117'],
+  ['拉姆辛等 2000，光能照多深（PubMed）', 'https://doi.org/10.1128/AEM.66.3.1038-1049.2000'],
+  ['黄石公园：热泉安全', 'https://www.nps.gov/yell/planyourvisit/safety.htm']
+].map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('');
+
+// 每段之间的边，照藻毯的边缘画成弯的
+const bands = [document.querySelector('.desk'), ...document.querySelectorAll('.band')];
+bands.forEach((b, i) => { const n = bands[i + 1]; if (!n) return; let d = 'M0 60'; for (let x = 0; x <= 1200; x += 10) d += `L${x} ${(30 + Math.sin(x * .0093 + i * 1.7) * 11 + Math.sin(x * .0231 + i * 2.9) * 7 + Math.sin(x * .061 + i) * 2.4).toFixed(1)}`; b.insertAdjacentHTML('beforeend', `<svg class="edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="${d}V60Z" fill="${getComputedStyle(n).backgroundColor}"/></svg>`); });
+
+/* 能动手的水沟 */
+const stage = $('stage'), RATIO = 128 / 56, saved = window.claude?.hot?.data || {};
+let s, look, speed = 1, pin = [.47, .5], peek = 0, peekTo = 0, clock = 0, calm = 0, seen = true, cutSeen = false, busy = 0, note = 0;
+const say = t => { $('say').textContent = t; note = 9; };
+const xy = e => { const r = stage.getBoundingClientRect(); return look.toWorld(e.clientX - r.left, e.clientY - r.top); };
+const press = (ids, on) => ids.forEach(i => $(i).setAttribute('aria-pressed', i === on));
+const touch = () => { calm = 60; }; // 停住的时候，水温也要当场算出来
+function who() {
+  const k = s.at(...pin), T = s.T[k], D = s.D[k], B = s.B[k], M = s.M[k], C = s.C[k];
+  if (s.rock[k]) return '石头上。这儿没人住';
+  if (s.F[k] > .15) return '水蝇的幼虫，正在吃这块藻毯';
+  if (D < -.02 && B < .25 && M < .2) return s.winter && T < 5 ? '雪地' : '干的硅华，又白又硬';
+  if (D < .04 && M > .45) return T < 40 ? '露出水面的厚毯，够凉，水蝇会来' : '露出水面的厚毯，还太烫，水蝇不来';
+  if (s.S[k] > .3) return '粉色细丝，扎在急水里的细菌';
+  if (B > .3) return C > 69 ? '黄绿色的薄膜：聚球藻' : C > 61 ? '黄绿到金色：聚球藻，底下垫着粉红的底毯' : C > 49 ? '橙色厚毯：蓝细菌，橙色是防晒用的' : C > 40 ? '红褐色的毯子，虫子也住得下了' : C > 32 ? '褐色的毯子' : '深褐色的眉藻';
+  if (s.U[k] > .3) return '粉红的底毯，上面靠光的那层没了';
+  return T > 74 ? '看着是白的，水里其实有细菌' : '白底，还没人搬来';
+}
+function place() { // 把温度计、石头、黑布的按钮放到画面上对应的位置
+  const [px, py] = look.toScreen(...pin), w = stage.clientWidth; $('pin').style.cssText = `left:${px}px;top:${py}px`; $('pin').classList.toggle('left', px > w - 90);
+  if (s.stone) { const [x, y] = look.toScreen(s.stone.x, s.stone.y), d = Math.max(44, s.stone.r * 2.1 / look.view[2] * w); $('rock').style.cssText = `left:${x}px;top:${y}px;width:${d}px;height:${d}px`; }
+  if (s.cover) { const a = look.toScreen(s.cover[0], .075), b = look.toScreen(s.cover[1], .925); $('tarp').style.cssText = `left:${a[0]}px;top:${a[1]}px;width:${b[0] - a[0]}px;height:${b[1] - a[1]}px`; }
+  $('rock').hidden = !s.stone; $('tarp').hidden = !s.cover;
+}
+function numbers() {
+  const T = s.T[s.at(...pin)], t = s.tip(), [x, y] = look.toScreen(t.x, t.y); $('pin').firstElementChild.textContent = Math.round(T) + '°'; $('deg').textContent = T.toFixed(1) + ' 度'; $('who').textContent = who();
+  $('day').textContent = `第 ${Math.floor(s.day)} 天`; $('tip').textContent = `73 度线到泉眼 ${(2 + t.x * 6).toFixed(1)} 米`; const g = $('tag'); g.hidden = x > stage.clientWidth - 60; g.style.left = x + 'px'; g.style.top = y + 'px';
+}
+
+// 水蝇：只待在露出水面、四十度以下的毯子上，偶尔飞一下
+const fc = $('flies').getContext('2d'), F = []; let homes = [];
+function scout() { homes = []; for (let k = 0; k < s.T.length; k++) if (s.D[k] < .04 && s.M[k] > .3 && s.T[k] < 40 && s.T[k] > 12 && !s.rock[k]) homes.push(k); }
+function flies(dt) {
+  const c = fc.canvas, d = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight; if (c.width !== (w * d | 0) || c.height !== (h * d | 0)) { c.width = w * d; c.height = h * d; } fc.setTransform(d, 0, 0, d, 0, 0); fc.clearRect(0, 0, w, h);
+  const want = Math.min(130, homes.length * .4 | 0); while (F.length < want) F.push({ x: 0, y: 0, a: Math.random() * 6.3, k: -1, z: 0 }); F.length = Math.min(F.length, want); const u = Math.max(.75, w / 1400);
+  for (const f of F) {
+    const at = s.at(f.x, f.y); if (f.k < 0 || f.z <= 0 && (s.D[at] > .09 || s.T[at] > 42 || s.T[at] < 11 || s.M[at] < .22 || Math.random() < dt * .03)) { let far = 1e9; for (let n = f.k < 0 ? 1 : 14; n--;) { const k = homes[Math.random() * homes.length | 0], a = (k % 128 + Math.random()) / 128, b = ((k / 128 | 0) + Math.random()) / 56, d = f.k < 0 ? 0 : Math.hypot(a - f.x, (b - f.y) / RATIO); if (d < far) { far = d; f.tx = a; f.ty = b; f.n = k; } } if (f.k < 0) { f.x = f.tx; f.y = f.ty; } else { f.z = 1; f.a = Math.atan2((f.ty - f.y) / RATIO, f.tx - f.x); } f.k = f.n; }
+    if (f.z > 0) { f.x += (f.tx - f.x) * Math.min(1, dt * 5); f.y += (f.ty - f.y) * Math.min(1, dt * 5); f.z -= dt * 1.4; } else { if (Math.random() < dt * 1.5) f.a += (Math.random() - .5) * 2.4; if (Math.sin(clock * 1.3 + f.a * 9) > .2) { f.x += Math.cos(f.a) * dt * .0035; f.y += Math.sin(f.a) * dt * .0035 * RATIO; } }
+    const [x, y] = look.toScreen(f.x, f.y), up = Math.max(0, f.z) * 7; if (x < -9 || x > w + 9 || s.cover && peek < .5 && f.x > s.cover[0] && f.x < s.cover[1]) continue; // 黑布底下的看不见
+    fc.save(); fc.translate(x, y); fc.rotate(f.a); fc.globalAlpha = .35; fc.fillStyle = '#000'; fc.beginPath(); fc.ellipse(1 + up * .6, 1.6 + up, 3 * u, 1.6 * u, 0, 0, 7); fc.fill(); fc.globalAlpha = 1; fc.fillStyle = '#120d09'; fc.beginPath(); fc.ellipse(0, 0, 3.1 * u, 1.55 * u, 0, 0, 7); fc.fill(); fc.globalAlpha = .55; fc.fillStyle = '#e9e4d6'; fc.beginPath(); fc.ellipse(-1.7 * u, 0, 2.2 * u, 1.05 * u, 0, 0, 7); fc.fill(); fc.restore();
+  }
+}
+
+// 切面：把沟横着切开，往上游看
+const cv = $('cut'), cx = cv.getContext('2d'), top2 = document.createElement('canvas'); top2.width = 768; top2.height = 336; const tx = top2.getContext('2d');
+function slice() {
+  const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 2); if (cv.width !== (w * d | 0) || cv.height !== (h * d | 0)) { cv.width = w * d; cv.height = h * d; }
+  look.stamp(clock, s, tx, 768, 336); cx.setTransform(d, 0, 0, d, 0, 0); cx.clearRect(0, 0, w, h);
+  const x0 = +$('cutx').value, i0 = clamp(x0 * 128 | 0, 1, 126), sx = w * .13, sy = h * .47, fw = w - sx, base = h * .60, vs = h * .19, L = s.level, sm = (a, y) => { const j = clamp(y * 56 - .5, 0, 54.99), n = j | 0, f = j - n; return a[n * 128 + i0] * (1 - f) + a[(n + 1) * 128 + i0] * f; }, back = Math.min(x0, .42), Z = v => base - v * vs;
+  cx.save(); cx.beginPath(); cx.moveTo(0, Z(L)); cx.lineTo(sx, Z(L) - sy); cx.lineTo(w, Z(L) - sy); cx.lineTo(fw, Z(L)); cx.closePath(); cx.clip(); // 地面：俯视图斜着铺过去，左右是沟的宽，远近是上下游
+  const A = -sx / back / 768, B = sy / back / 768; cx.transform(A, B, fw / 336, 0, sx * x0 / back, Z(L) - sy * x0 / back); cx.drawImage(top2, 0, 0); cx.restore();
+  const fog = cx.createLinearGradient(0, Z(L) - sy, 0, Z(L)); fog.addColorStop(0, '#dbe7e9e6'); fog.addColorStop(.55, '#dbe7e900'); cx.fillStyle = fog; cx.beginPath(); cx.moveTo(0, Z(L)); cx.lineTo(sx, Z(L) - sy); cx.lineTo(w, Z(L) - sy); cx.lineTo(fw, Z(L)); cx.fill();
+  cx.fillStyle = '#d5d0c3'; cx.beginPath(); cx.moveTo(fw, Z(Math.min(sm(s.bed, 1), L + .5))); cx.lineTo(w, Z(L) - sy); cx.lineTo(w, h - sy * .5); cx.lineTo(fw, h); cx.fill(); cx.strokeStyle = '#bfb7a5'; cx.lineWidth = 1; for (let n = 1; n < 9; n++) { const y = h * .08 * n; cx.beginPath(); cx.moveTo(fw, Z(L + .5) + y * .72); cx.lineTo(w, Z(L) - sy + y); cx.stroke(); } // 右边的侧面
+  const bed = y => Math.min(sm(s.bed, y), L + .5), mat = y => bed(y) + s.r.bulk * sm(s.M, y) + .05 * clamp(sm(s.B, y) + sm(s.U, y) * .6), pts = []; for (let x = 0; x <= fw; x += 2) pts.push(x);
+  const poly = (f, c) => { cx.fillStyle = c; cx.beginPath(); cx.moveTo(0, h); for (const x of pts) cx.lineTo(x, Z(f(x / fw))); cx.lineTo(fw, h); cx.fill(); };
+  const wg = cx.createLinearGradient(0, Z(L), 0, Z(L - 1)); wg.addColorStop(0, '#a9d6de'); wg.addColorStop(1, '#4f9fb3'); cx.fillStyle = wg; cx.fillRect(0, Z(L), fw, h - Z(L)); cx.fillStyle = '#f4feff'; cx.fillRect(0, Z(L) - 1, fw, 2.5);
+  const g = cx.createLinearGradient(0, base - vs, 0, h); g.addColorStop(0, '#fbfaf6'); g.addColorStop(1, '#ddd7c9'); poly(bed, g);
+  cx.strokeStyle = '#c9c1ae'; cx.lineWidth = 1; for (let n = 1; n < 9; n++) { cx.beginPath(); for (const x of pts) { const y = Z(bed(x / fw) * (1 - n * .09)) + n * h * .035 + Math.sin(x * .02 + n * 2) * 2; x ? cx.lineTo(x, y) : cx.moveTo(x, y); } cx.stroke(); }
+  for (const x of pts) { const y = x / fw, b = bed(y), m = mat(y), U = sm(s.U, y), Bv = sm(s.B, y), T = sm(s.C, y), hgt = (m - b) * vs; if (hgt > .6) { const lit = Math.min(hgt, 2 + hgt * .22) * clamp(Bv * 1.6); const pk = clamp(.25 + U), low = Z(m) + lit; for (let n = 0; n < 6; n++) { const d = 1 - n * .085; cx.fillStyle = `rgb(${(78 + 132 * pk) * d | 0},${(46 + 80 * pk) * d | 0},${(32 + 70 * pk) * d | 0})`; cx.fillRect(x, low + (hgt - lit) * n / 6, 2.4, (hgt - lit) / 6 + .6); } cx.fillStyle = hue(T); if (lit > .3) cx.fillRect(x, Z(m), 2.4, lit + .5); } }
+  if (s.stone && Math.abs(s.stone.x - x0) < s.stone.r) { const r = Math.sqrt(s.stone.r ** 2 - (s.stone.x - x0) ** 2) * RATIO * fw, X = s.stone.y * fw; cx.fillStyle = '#8d857a'; cx.beginPath(); cx.ellipse(X, Z(bed(s.stone.y)) - h * .07, r, h * .15, 0, 0, 7); cx.fill(); cx.strokeStyle = '#5b544b'; cx.lineWidth = 2; cx.stroke(); }
+  // 名字直接写在图上
+  const f = Math.round(clamp(w / 62, 14, 17)), txt = (t, x, y, a = 'center', c = '#1a1410') => { cx.textAlign = a; cx.lineWidth = 4; cx.strokeStyle = '#ffffffd9'; cx.lineJoin = 'round'; cx.strokeText(t, x, y); cx.fillStyle = c; cx.fillText(t, x, y); }, fam = getComputedStyle(document.body).fontFamily; cx.font = `800 ${f}px ${fam}`;
+  let qy = .5, q = 0, dy = -1, dm = 0, ty = -1, tm = 0; for (let n = 4; n < 53; n++) { const y = n / 56, k = n * 128 + i0; if (s.q[k] > q) { q = s.q[k]; qy = y; } if (s.D[k] < .04 && s.M[k] > .45 && s.M[k] > dm) { dm = s.M[k]; dy = y; } } for (let n = 6; n < 50; n++) { const y = n / 56; if (Math.abs(y - qy) > .13 && (dy < 0 || Math.abs(y - dy) > .12) && mat(y) - bed(y) > tm) { tm = mat(y) - bed(y); ty = y; } }
+  for (let n = 0, last = -99; n < 9; n++) { const y = .08 + n * .105, X = y * fw; if (X - last < 58 || L <= mat(y) + .02) continue; last = X; txt(sm(s.T, y).toFixed(0) + '°', X, Z(L) - 9, 'center', '#0a4157'); }
+  cx.font = `${f}px ${fam}`; const calls = [['深槽，水最急', qy, (L + mat(qy)) / 2]]; // 三句话排成不打架的几行
+  if (dy > 0) calls.push([s.T[Math.round(dy * 56) * 128 + i0] < 40 ? '露头的坝，水蝇在这儿' : '快露头的坝，还太烫', dy, mat(dy) - .03]); if (ty > 0) calls.push([sm(s.B, ty) > .3 ? '亮的一层靠光，粉的没光也能撑' : '只剩粉红的底毯', ty, mat(ty) - .06]);
+  const rows = []; for (const [t, y, v] of calls.sort((a, b) => b[1] - a[1])) { const tw = cx.measureText(t).width, X = clamp(y * fw, tw / 2 + 10, fw - tw / 2 - 10); let r = 0; while (rows[r] !== undefined && X + tw / 2 + 16 > rows[r]) r++; rows[r] = X - tw / 2; const Y = h - f * (1 + r * 1.75); cx.strokeStyle = '#1a1410'; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(y * fw, Z(v)); cx.lineTo(clamp(y * fw, X - tw / 2 + 8, X + tw / 2 - 8), Y - f - 2); cx.stroke(); cx.fillStyle = '#1a1410'; cx.beginPath(); cx.arc(y * fw, Z(v), 3, 0, 7); cx.fill(); txt(t, X, Y); }
+  $('cutat').textContent = `离泉眼 ${(2 + x0 * 6).toFixed(1)} 米。高低放大了好几倍`;
+}
+
+// 每一帧：时间走一点，算一点，画一张
+let last = 0, sum = 0, cnt = 0, beat = 0;
+function frame(now) {
+  requestAnimationFrame(frame); if (document.hidden || busy) return; const dt = Math.min(.1, (now - last) / 1000 || .016); last = now; if (!seen && !cutSeen) return;
+  tick(dt); if (seen && ++cnt > 1) { sum += dt; if (cnt > 50) { const ms = sum / 49 * 1000; if (ms > 27 && look.scale > .5) { look.scale *= .82; look.fit(); } sum = cnt = 0; } }
+}
+function tick(dt) {
+  if (!still) clock += dt; beat++; let fresh = false;
+  if (speed) { const d = speed * dt, n = Math.max(1, Math.ceil(d / .35)); for (let i = 0; i < n; i++) s.step(d / n); fresh = true; } else if (calm > 0) { calm--; s.water(6); fresh = true; }
+  if (fresh) look.load(s); peek += (peekTo - peek) * Math.min(1, dt * 9); if (beat % 20 === 1) scout();
+  if (cutSeen && (beat % 12 === 0 || cutSeen === 2)) { slice(); cutSeen = true; }
+  look.draw(clock, s, { line: 1, peek: .95 - .80 * peek }); flies(still ? 0 : dt); if (beat % 4 === 0) numbers();
+}
+function begin() {
+  s = new Spring(); s.C.set(s.T); s.settle(230); if (saved.flow) { s.flow = saved.flow; $('flow').value = s.flow; } if (saved.winter) season(1); s.day = saved.day || 0; look.load(s); look.fresh = 0; look.load(s); scout(); F.length = 0; place(); numbers();
+}
+function season(w) { s.winter = w; press(['s0', 's1'], w ? 's1' : 's0'); touch(); }
+function pace(v) { speed = v; press(['t0', 't1', 't7'], 't' + v); }
+const drag = (el, get, set, on) => {
+  let o = null; el.addEventListener('pointerdown', e => { e.stopPropagation(); e.preventDefault(); el.setPointerCapture(e.pointerId); const [x, y] = xy(e), g = get(); o = [g[0] - x, g[1] - y]; el.focus({ preventScroll: true }); on?.(true, e); }); el.addEventListener('pointermove', e => { if (o) { const [x, y] = xy(e); set(x + o[0], y + o[1]); } }); for (const n of ['pointerup', 'pointercancel']) el.addEventListener(n, () => o = null);
+  el.addEventListener('keydown', e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (d) { e.preventDefault(); const g = get(); set(g[0] + d[0] * .015, g[1] + d[1] * .03); } });
+};
+
+try {
+  look = new Look($('view')); look.fit(); begin();
+  const setPin = (x, y) => { pin = [clamp(x, .004, .996), clamp(y, .02, .98)]; place(); numbers(); };
+  drag($('pin'), () => pin, setPin); stage.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') { setPin(...xy(e)); $('pin').dispatchEvent(new PointerEvent('pointerdown', { pointerId: e.pointerId, clientX: e.clientX, clientY: e.clientY })); e.preventDefault(); } }); stage.addEventListener('click', e => { if (e.target.id !== 'pin' && e.target.id !== 'rock' && e.target.id !== 'tarp') setPin(...xy(e)); });
+  drag($('rock'), () => [s.stone.x, s.stone.y], (x, y) => { s.put({ x: clamp(x, .05, .95), y: clamp(y, .14, .86), r: s.stone.r }); touch(); place(); });
+  drag($('tarp'), () => [s.cover[0], 0], x => { const w = s.cover[1] - s.cover[0]; x = clamp(x, .02, .98 - w); s.cover = [x, x + w]; place(); }, (_, e) => { if (e.pointerType !== 'mouse') peekTo = peekTo ? 0 : 1; });
+  $('tarp').addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') peekTo = 1; }); $('tarp').addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') peekTo = 0; }); $('tarp').addEventListener('focus', () => { if ($('tarp').matches(':focus-visible')) peekTo = 1; }); $('tarp').addEventListener('blur', () => peekTo = 0);
+  $('flow').addEventListener('input', e => { const v = +e.target.value, up = v > s.flow; s.flow = v; touch(); say(up ? '水多了，热水冲得更远，虚线马上往下游跑。被烫到的藻毯过几天就没了。' : '水少了，凉得快，虚线马上退向泉眼。颜色没这么快，它们得一点点往上游长。'); });
+  $('s0').onclick = () => { season(0); say('夏天了。虚线又往下游走，雪化了。'); }; $('s1').onclick = () => { season(1); say('泉眼还是一样烫，可水面凉得快，虚线往泉眼缩。水蝇冬天也在，守着暖和的毯子。'); };
+  $('bRock').onclick = () => { const on = !s.stone; s.put(on ? { x: .34, y: .52, r: .042 } : null); $('bRock').setAttribute('aria-pressed', on); $('bRock').textContent = on ? '拿走石头' : '放块石头'; touch(); place(); say(on ? '石头可以拖。水从两边绕过去，背后慢下来，也凉下来。过几周看背后的颜色。' : '石头底下没有光，露出来的是一块空地。看谁先搬回来。'); };
+  $('bTarp').onclick = () => { const on = !s.cover; s.cover = on ? [.40, .55] : null; peek = peekTo = 0; $('bTarp').setAttribute('aria-pressed', on); $('bTarp').textContent = on ? '掀掉黑布' : '盖上黑布'; place(); say(on ? '水照样流，水温不变，只是没了光。等一周，把鼠标移上去掀开看一眼。' : '靠光的那层冲走了，剩下粉红的底毯，它不靠光也能撑很久。重新长满要一两个月。'); };
+  $('bHail').onclick = () => { s.hail(); look.fresh = 0; look.load(s); scout(); say('全打没了。布洛克在黄石真见过一次，藻毯花了不到半年长回原样。把时间调快看看。'); };
+  $('bNew').onclick = () => { $('flow').value = 1; begin(); season(0); for (const [b, t] of [['bRock', '放块石头'], ['bTarp', '盖上黑布']]) { $(b).setAttribute('aria-pressed', false); $(b).textContent = t; } place(); say('回到一条没人动过的沟。'); };
+  for (const v of [0, 1, 7]) $('t' + v).onclick = () => pace(v); $('cutx').addEventListener('input', () => cutSeen = 2);
+  if (still) pace(0);
+  const size = new ResizeObserver(() => { look.fit(); place(); numbers(); if (cutSeen) cutSeen = 2; }); size.observe(stage); size.observe(cv);
+  const eye = new IntersectionObserver(es => es.forEach(e => { if (e.target === stage) seen = e.isIntersecting; else cutSeen = e.isIntersecting ? 2 : false; })); eye.observe(stage); eye.observe(cv);
+  $('view').addEventListener('webglcontextlost', e => { e.preventDefault(); busy = 1; say('显卡歇了一下，刷新页面就好。'); });
+  window.claude?.hot?.snapshot?.(() => ({ flow: s.flow, winter: s.winter, day: s.day }));
+  requestAnimationFrame(frame); window.__hs = { get s() { return s; }, look, tick, slice, place, numbers, pace };
+} catch (e) { console.error(e); $('stage').insertAdjacentHTML('beforeend', '<p id="oops">这台设备画不出这条水沟（需要 WebGL2）。下面的设计稿照样能看。</p>'); for (const e of [$('pin'), $('tag'), ...document.querySelectorAll('.read,.ctl,.cutbox,.cutctl')]) e.hidden = true; }
+window.__ready = 1;
+}
+</script>
+</body>
+</html>
