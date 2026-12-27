@@ -4,7 +4,7 @@
 
 一共三个地方：一条碱泉，一条酸泉，一面天天在长的石头台阶。没有分数，也没有时限。你量水温、盖黑布、挪石头、切开藻毯，再把日子往前拨，看它们自己变。看明白一件事，手记就添上一条，一共 41 条。
 
-**在线玩：<https://zouyichen2002-droid.github.io/hot-spring/>**
+**在线玩：<https://zouyichen2002-droid.github.io/hot-spring/>** · **[下载 Windows 版](https://github.com/zouyichen2002-droid/hot-spring/releases/latest)**
 
 ![碱泉的水沟，中间烫得发白，两边是黄的橙的藻毯](docs/screenshots/walk.jpg)
 
@@ -38,7 +38,12 @@
 
 要一个支持 WebGL2 的浏览器。独立显卡很顺；笔记本的集成显卡能玩，但不算流畅。手机只在模拟的屏幕尺寸下试过，没有拿真手机跑过。进度存在你自己的浏览器里，不上传。
 
-想离线玩，下载这一个文件，双击就能打开：[hot-spring.html](https://zouyichen2002-droid.github.io/hot-spring/hot-spring.html)（右键另存）。
+想离线玩，有两种：
+
+- **Windows 桌面版**：到 [Releases](https://github.com/zouyichen2002-droid/hot-spring/releases/latest) 下载 `HotSpring.exe`（不到 2 MB），双击就能玩，不用安装，不用联网，F11 全屏。要 Windows 10 或 11。exe 没有数字签名，第一次打开时 Windows 可能提示「已保护你的电脑」，点「更多信息」→「仍要运行」
+- **单个网页**：[hot-spring.html](https://zouyichen2002-droid.github.io/hot-spring/hot-spring.html)（右键另存），双击用浏览器打开
+
+exe、单个网页和在线版的存档各是各的，互相不通。
 
 动手之前画过一张设计稿，讲为什么选热泉、谁住在几度、哪些是猜的：[设计稿](https://zouyichen2002-droid.github.io/hot-spring/design/)。
 
@@ -70,6 +75,7 @@ npm ci
 npm start        # 游戏 http://127.0.0.1:8741/walk/ ，设计稿 http://127.0.0.1:8741/
 npm test         # 在 Node 里算三个地方的模型，几秒钟
 npm run build    # 合成一个网页 walk/dist/shuigou.html
+npm run build:exe  # 再打包 dist/HotSpring.exe（只能在 Windows 上，第一次会从 NuGet 下载 WebView2 组件）
 ```
 
 | 文件 | 管什么 |
@@ -82,6 +88,8 @@ npm run build    # 合成一个网页 walk/dist/shuigou.html
 | `walk/cut.js` `walk/*scope.js` | 毯子的切面、显微镜 |
 | `walk/days.js` | 日子往前走、存档 |
 | `walk/start.mjs` | 改过台阶的坡或长石头的规则以后跑一遍（`node walk/start.mjs`），重新存一份开场的台阶 `start.js` |
+| `exe/` `scripts/build-exe.ps1` | Windows 桌面版的外壳（C#），把离线网页装进一个窗口 |
+| `scripts/make-icon.mjs` | 画 exe 的图标 |
 
 推到 `main` 以后，GitHub Actions 会先跑测试，再更新在线版。
 
@@ -109,14 +117,14 @@ A quiet, hands-on nature game about Yellowstone hot springs, in raw WebGL2. Wate
 
 There are three places: an alkaline spring, an acid spring, and a travertine terrace that keeps growing. No score and no timer. Take temperatures, lay down shade cloth, move a stone, slice a mat open and follow its oxygen through the day, then let days or seasons pass and see what changed. The notebook has 41 entries. The game's text is in Chinese only.
 
-**Play: <https://zouyichen2002-droid.github.io/hot-spring/>** · [single-file offline copy](https://zouyichen2002-droid.github.io/hot-spring/hot-spring.html) · [design page](https://zouyichen2002-droid.github.io/hot-spring/design/)
+**Play: <https://zouyichen2002-droid.github.io/hot-spring/>** · [Windows app](https://github.com/zouyichen2002-droid/hot-spring/releases/latest) (Windows 10/11, under 2 MB, no install, works offline, F11 for full screen; unsigned, so SmartScreen may ask you to confirm) · [single-file offline copy](https://zouyichen2002-droid.github.io/hot-spring/hot-spring.html) · [design page](https://zouyichen2002-droid.github.io/hot-spring/design/)
 
 The places are composites built from published work (listed above), not real sites. Flow, cooling, degassing and stone growth are simplified models tuned to measured values; several rates are estimates, and the microscope and cross-section views are drawings. The fine print at the bottom of each notebook says which is which.
 
 **Only do this in the game.** At a real hot spring, stay on the boardwalk and touch nothing.
 
-Development: Node.js 24, then `npm ci`, `npm start`, `npm test`, `npm run build`.
+Development: Node.js 24, then `npm ci`, `npm start`, `npm test`, `npm run build` and, on Windows, `npm run build:exe`.
 
 ## 许可证
 
-代码、图和文字：[MIT](LICENSE)。文献归各自的作者。
+代码、图和文字：[MIT](LICENSE)。exe 里还带着微软的 WebView2 组件，许可全文见 [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt)。文献归各自的作者。
